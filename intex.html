@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>La vie de GTA</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('https://gaming-cdn.com/images/products/2462/orig/grand-theft-auto-vi-pc-rockstar-cover.jpg?v=1762511430');
+      background-size: cover;
+      background-position: center;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background-color: rgba(0,0,0,0.5);
+      z-index: -1;
+    }
+
+    .menu {
+      background-color: rgba(0,0,0,0.9);
+      padding: 15px;
+      text-align: center;
+    }
+
+    .gta-btn {
+      background: linear-gradient(145deg, #0a0a0a, #1a1a1a);
+      color: #00ff88;
+      border: 2px solid #00ff88;
+      padding: 12px 20px;
+      margin: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .gta-btn:hover {
+      background: #00ff88;
+      color: black;
+      transform: scale(1.05);
+    }
+
+    .gta-btn:focus {
+      outline: 3px solid #00ff88;
+    }
+
+    iframe#page {
+      width: 100%;
+      height: calc(100vh - 90px);
+      border: none;
+      transition: opacity 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="menu">
+    <button class="gta-btn" onclick="showPage('intro')">Introduction</button>
+    <button class="gta-btn" onclick="showPage('creation')">Création</button>
+    <button class="gta-btn" onclick="showPage('evolution')">Évolution</button>
+    <button class="gta-btn" onclick="showPage('themes')">Thèmes</button>
+    <button class="gta-btn" onclick="showPage('succes')">Succès</button>
+    <button class="gta-btn" onclick="showPage('video')">Vidéo</button>
+    <button class="gta-btn" onclick="showPage('qr')">Code QR</button>
+  </div>
+
+  <iframe id="page"></iframe>
+
+  <script>
+    const page = document.getElementById('page');
+
+    const baseStyle = `
+      <style>
+        body {
+          margin:0;
+          padding:40px;
+          background-color: rgba(0,0,0,0.75);
+          color: white;
+          font-family: Arial, sans-serif;
+          line-height: 1.7;
+          text-align: center;
+        }
+        h1 { margin-bottom: 20px; }
+        p { margin-bottom: 15px; }
+        a { text-decoration: none; }
+        /* Style spécifique pour centrer et adapter la vidéo */
+        video {
+          max-width: 90%; 
+          height: auto; 
+          border: 2px solid #00ff88; 
+          border-radius: 8px; 
+          margin-top: 20px;
+          box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+      </style>
+      <body>
+    `;
+
+    const siteURL = window.location.href;
+
+    const pages = {
+      intro: `<h1>Introduction</h1>
+              <p>Grand Theft Auto (GTA) est une série de jeux vidéo créée par Rockstar Games en 1997.</p>
+              <p>Elle est connue pour ses mondes ouverts et sa liberté d’action.</p>`,
+
+      creation: `<h1>La création de GTA</h1>
+                 <p>GTA a été créé par DMA Design, devenu Rockstar North.</p>
+                 <p>Le concept de liberté totale était révolutionnaire pour l’époque.</p>`,
+
+      evolution: `<h1>L’évolution</h1>
+                  <p>Avec GTA III, la série passe à la 3D et devient une référence mondiale.</p>
+                  <p>Chaque nouvel épisode améliore le réalisme.</p>`,
+
+      themes: `<h1>Les thèmes</h1>
+               <p>GTA aborde la violence, la corruption et la satire sociale.</p>`,
+
+      succes: `<h1>Le succès</h1>
+               <p>GTA V est l’un des jeux les plus vendus de tous les temps.</p>`,
+
+      video: `<h1>Bande annonce officielle</h1>
+              <p>Lecture du fichier local : Grand Theft Auto V Trailer.mp4</p>
+              <video controls>
+                <source src="file:///C:/Users/Scalais/OneDrive/Desktop/html1/Grand%20Theft%20Auto%20V%20Trailer.mp4" type="video/mp4">
+                Votre navigateur ne supporte pas la lecture de vidéos HTML5 ou bloque l'accès aux fichiers locaux.
+              </video>`,
+
+      qr: `<h1>Code QR du site</h1>
+           <p>Clique sur le bouton ci-dessous pour ouvrir ton site dans le navigateur :</p>
+           <a href="${siteURL}" target="_blank"
+              style="padding:15px 30px;background-color:#00ff88;color:black;font-weight:bold;border-radius:8px;display:inline-block;margin-top:20px;">
+              Ouvrir le site
+           </a>
+           <p style="margin-top:20px;">Ou scanne ce QR code :</p>
+           <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${siteURL}" 
+                alt="QR Code" style="margin-top:10px;">`
+    };
+
+    function showPage(name) {
+      page.style.opacity = 0;
+      setTimeout(() => {
+        page.srcdoc = `${baseStyle}${pages[name]}</body>`;
+        page.style.opacity = 1;
+      }, 200);
+    }
+
+    showPage('intro');
+  </script>
+
+</body>
+</html>
